@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal de juegos web: juega Semáforo y Cyber Runner: Última Carrera.">
+    <meta name="description" content="Portal de juegos web: Semáforo y Cyber Runner: Última Carrera.">
     <meta name="theme-color" content="#101522">
     <title>Portal de Juegos WebGL</title>
     <style>
@@ -40,6 +40,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
             gap: 1.25rem;
+            align-items: start;
         }
         .game-card {
             background: linear-gradient(145deg, var(--surface-light), var(--surface));
@@ -50,13 +51,47 @@
             display: flex;
             flex-direction: column;
         }
-        .game-card.cyber { border-color: rgba(0, 229, 255, .45); }
+        /* Cyber Runner conserva el formato de manual, con acabado cyberpunk. */
+        .game-card.cyber {
+            color: var(--text);
+            background:
+                linear-gradient(rgba(0, 229, 255, .035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, .035) 1px, transparent 1px),
+                linear-gradient(145deg, #1b2035, #101522 75%);
+            background-size: 24px 24px, 24px 24px, auto;
+            border: 1px solid rgba(0, 229, 255, .65);
+            border-radius: 8px;
+            box-shadow: 0 0 0 3px rgba(255, 54, 183, .12), 0 0 28px rgba(0, 229, 255, .12), 7px 8px 0 rgba(0, 0, 0, .3);
+            position: relative;
+            overflow: hidden;
+        }
+        .game-card.cyber::before {
+            content: "NEX-01 // FIELD MANUAL";
+            display: block;
+            margin: -.25rem -.25rem 1.15rem;
+            padding: .55rem .7rem;
+            color: var(--cyan);
+            background: rgba(0, 229, 255, .07);
+            border-left: 3px solid var(--magenta);
+            font: bold .68rem monospace;
+            letter-spacing: .16em;
+        }
         .tag { color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
+        .game-card.cyber .tag { color: var(--magenta); }
         h2 { margin: .65rem 0; color: #fff; }
-        .game-card.cyber h2 { color: var(--cyan); }
+        .game-card.cyber h2 {
+            color: var(--cyan);
+            font-family: Arial, sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            text-shadow: 0 0 16px rgba(0, 229, 255, .3);
+        }
         .game-card p { color: var(--muted); line-height: 1.65; margin: .45rem 0; }
+        .game-card.cyber p { color: #c1ccdc; }
         .details { margin: .75rem 0 1.25rem; padding-left: 1.2rem; color: var(--text); line-height: 1.7; }
         .details strong { color: #fff; }
+        .game-card.cyber .details { color: #c1ccdc; }
+        .game-card.cyber .details strong,
+        .game-card.cyber > p strong { color: var(--cyan); }
         .btn-play {
             display: inline-block;
             align-self: flex-start;
@@ -67,12 +102,70 @@
             text-decoration: none;
             border-radius: 6px;
             font-weight: bold;
-            transition: transform .2s, filter .2s;
+            transition: transform .2s, filter .2s, box-shadow .2s;
         }
         .btn-play:hover, .btn-play:focus-visible { transform: translateY(-2px); filter: brightness(1.12); }
         .game-card:first-child .btn-play { background: #4caf50; color: white; }
+        .game-card.cyber .btn-play {
+            color: #101522;
+            background: linear-gradient(100deg, var(--cyan), #8af7ff);
+            border: 1px solid var(--cyan);
+            border-radius: 3px;
+            box-shadow: 3px 3px 0 var(--magenta), 0 0 16px rgba(0, 229, 255, .2);
+            text-transform: uppercase;
+            letter-spacing: .04em;
+        }
         .credits { border-top: 1px solid #34445e; padding-top: 1rem; margin-top: .5rem !important; font-size: .9rem; }
+        .game-card.cyber .credits { border-color: rgba(0, 229, 255, .35); }
+        .manual-heading {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            margin: 1.25rem 0 .75rem;
+            color: var(--cyan);
+            font: bold .75rem monospace;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        .manual-heading::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, var(--magenta), transparent); }
+        .action-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: .75rem;
+            margin: .75rem 0 1rem;
+        }
+        .action-shot {
+            min-width: 0;
+            margin: 0;
+            padding: .35rem;
+            background: #111827;
+            border: 1px solid rgba(0, 229, 255, .55);
+            box-shadow: 0 0 12px rgba(0, 229, 255, .1), 3px 3px 0 rgba(255, 54, 183, .3);
+            transition: transform .2s, box-shadow .2s;
+        }
+        .action-shot:hover { transform: translateY(-3px); box-shadow: 0 0 18px rgba(0, 229, 255, .24), 3px 3px 0 rgba(255, 54, 183, .5); }
+        .action-shot img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            background: #202c41;
+            border: 1px solid rgba(255, 54, 183, .28);
+        }
+        .action-shot figcaption {
+            padding: .45rem .2rem .15rem;
+            color: var(--muted);
+            font-size: .78rem;
+            line-height: 1.3;
+            text-align: center;
+        }
+        .action-shot figcaption strong { display: block; color: var(--cyan); font-size: .82rem; text-transform: uppercase; }
         footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
+        @media (max-width: 420px) {
+            body { padding: 2rem .85rem; }
+            .game-card { padding: 1.1rem; }
+            .action-gallery { gap: .55rem; }
+        }
     </style>
 </head>
 <body>
@@ -90,10 +183,47 @@
             </article>
 
             <article class="game-card cyber">
-                <span class="tag">Game Development · Unidad 2 · Evaluación</span>
+                <span class="tag">Manual de juego · Unidad 2 · Evaluación</span>
                 <h2>Cyber Runner: Última Carrera</h2>
-                <p><strong>Corre para escapar de Neo-Cyber.</strong> El sistema de seguridad se ha descontrolado y persigue a NEX-01, un robot que debe alcanzar la estación de escape atravesando una autopista futurista.</p>
-                <p>En este endless runner 3D de estilo Low Poly, las barreras eléctricas, drones y brazos mecánicos pondrán a prueba tus reflejos. La velocidad aumenta con el tiempo: sobrevive, suma puntos y supera tu récord.</p>
+                <p><strong>Corre para escapar de Neo-Cyber.</strong> El sistema de seguridad se ha descontrolado y persigue a NEX-01, un robot que debe alcanzar la estación de escape.</p>
+                <p>Corre por una megaciudad futurista: salta barreras, deslízate bajo obstáculos y sobrevive hasta llegar a la estación.</p>
+
+                <h3 class="manual-heading">Acciones y escenas</h3>
+                <div class="action-gallery" aria-label="Imágenes de las acciones y escenas de Cyber Runner">
+                    <figure class="action-shot">
+                        <img src="imagenes/personaje.png" alt="NEX-01, el personaje de Cyber Runner" loading="lazy">
+                        <figcaption><strong>El protagonista</strong>NEX-01, listo para escapar</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_lacarrera.png" alt="Escena de la carrera por Neo-Cyber" loading="lazy">
+                        <figcaption><strong>Corre</strong>¡La carrera ya comenzó!</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_deslizamiento.png" alt="NEX-01 se desliza para esquivar un obstáculo" loading="lazy">
+                        <figcaption><strong>Deslízate</strong>Esquiva los obstáculos altos</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_eldesafio.png" alt="Un desafío de obstáculos en Cyber Runner" loading="lazy">
+                        <figcaption><strong>Esquiva</strong>Supera los peligros del camino</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_activacion.png" alt="Escena de activación en Cyber Runner" loading="lazy">
+                        <figcaption><strong>Actívate</strong>Mantente alerta en cada tramo</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_exito.png" alt="Escena de éxito al superar Cyber Runner" loading="lazy">
+                        <figcaption><strong>¡Lo lograste!</strong>Alcanza la estación de escape</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena_derrota.png" alt="Escena de derrota en Cyber Runner" loading="lazy">
+                        <figcaption><strong>Fin de la partida</strong>¿Puedes llegar más lejos?</figcaption>
+                    </figure>
+                    <figure class="action-shot">
+                        <img src="imagenes/escena.png" alt="Vista de una escena de Cyber Runner" loading="lazy">
+                        <figcaption><strong>Neo-Cyber</strong>La ciudad donde todo ocurre</figcaption>
+                    </figure>
+                </div>
+
                 <ul class="details">
                     <li><strong>Salta:</strong> usa la flecha ↑ para evitar obstáculos bajos.</li>
                     <li><strong>Agáchate:</strong> usa la flecha ↓ para esquivar obstáculos altos.</li>
