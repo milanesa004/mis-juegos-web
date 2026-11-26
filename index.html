@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portal de juegos web: Semáforo y Cyber Runner: Última Carrera.">
+    <meta name="description" content="Portal de juegos web: Semáforo, Cyber Runner: Última Carrera y Examen.">
     <meta name="theme-color" content="#101522">
     <title>Portal de Juegos WebGL</title>
     <style>
@@ -76,6 +76,9 @@
             font: bold .68rem monospace;
             letter-spacing: .16em;
         }
+        .game-card.exam { border-color: #9b8cff; }
+        .game-card.exam .tag { color: #b7aaff; }
+        .game-card.exam .btn-play { background: #9b8cff; color: #151329; }
         .tag { color: var(--muted); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
         .game-card.cyber .tag { color: var(--magenta); }
         h2 { margin: .65rem 0; color: #fff; }
@@ -160,6 +163,7 @@
             text-align: center;
         }
         .action-shot figcaption strong { display: block; color: var(--cyan); font-size: .82rem; text-transform: uppercase; }
+        .build-note { font-size: .85rem; }
         footer { color: var(--muted); font-size: .85rem; margin-top: 2rem; }
         @media (max-width: 420px) {
             body { padding: 2rem .85rem; }
@@ -232,6 +236,14 @@
                 </ul>
                 <p class="credits">Diseño de juego: Jorge Robledo Rojas, Paul Chipana y Marco Guzman.</p>
                 <a href="juegos/juegos2/index.html" class="btn-play">Jugar Cyber Runner</a>
+            </article>
+
+            <article class="game-card exam">
+                <span class="tag">Juego 3</span>
+                <h2>Examen</h2>
+                <p>Abre el reproductor web de Unity para jugar la tercera entrega.</p>
+                <p class="build-note">Para iniciar el juego, la compilación WebGL debe estar disponible en <code>juegos/juegos3/Build/</code>.</p>
+                <a href="juegos/juegos3/index.html" class="btn-play">Jugar Examen</a>
             </article>
         </section>
         <footer>Selecciona un juego para abrirlo en el reproductor de Unity.</footer>
