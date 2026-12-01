@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manual de juego en español para finalfoto, una aventura de plataformas 2D en Unity.">
+    <meta name="theme-color" content="#355f43">
+    <title>finalfoto · Manual de juego</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --forest: #355f43;
+            --forest-dark: #294b34;
+            --leaf: #dce8cf;
+            --cream: #f7f4e8;
+            --paper: #fffdf6;
+            --brown: #806344;
+            --ink: #354235;
+            --muted: #66705f;
+            --line: #d8ddca;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            padding: 2rem 1rem 3rem;
+            color: var(--ink);
+            background: radial-gradient(ellipse at top, #e6eddc 0, var(--cream) 58%, #eee7d7 100%);
+            font-family: Arial, sans-serif;
+            line-height: 1.65;
+        }
+        main { width: min(900px, 100%); margin: 0 auto; }
+        .topbar { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; }
+        .topbar a { color: var(--forest-dark); font-weight: bold; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+        .hero {
+            padding: clamp(1.5rem, 5vw, 3rem);
+            border: 1px solid #b8c7a6;
+            border-radius: 24px;
+            color: #fff;
+            background: linear-gradient(135deg, #355f43, #58734d 70%, #806344);
+            box-shadow: 0 16px 35px rgba(53, 95, 67, .18);
+        }
+        .eyebrow { margin: 0; color: #e3edcf; font-size: .78rem; font-weight: bold; letter-spacing: .16em; text-transform: uppercase; }
+        h1 { margin: .4rem 0 .6rem; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1.05; }
+        .hero p { max-width: 650px; margin: .5rem 0 1.25rem; color: #f5f3e8; }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+        .button {
+            display: inline-flex;
+            min-height: 44px;
+            align-items: center;
+            justify-content: center;
+            padding: .7rem 1rem;
+            border: 1px solid transparent;
+            border-radius: 9px;
+            background: var(--cream);
+            color: var(--forest-dark);
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .button.secondary { border-color: rgba(255,255,255,.55); background: transparent; color: #fff; }
+        .button:hover, .button:focus-visible { filter: brightness(1.08); outline: 3px solid rgba(255,255,255,.45); outline-offset: 2px; }
+        .manual {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.25rem;
+        }
+        section {
+            padding: clamp(1.15rem, 3vw, 1.7rem);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: rgba(255, 253, 246, .94);
+            box-shadow: 0 7px 20px rgba(71, 77, 54, .06);
+        }
+        h2 { margin: 0 0 .8rem; color: var(--forest-dark); font-size: 1.45rem; }
+        h3 { margin: 1rem 0 .35rem; color: var(--brown); font-size: 1rem; }
+        p { margin: .45rem 0; }
+        ul, ol { margin: .5rem 0 0; padding-left: 1.35rem; }
+        li { margin: .35rem 0; }
+        .controls-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: .7rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+        th { color: var(--forest-dark); background: var(--leaf); }
+        td:first-child { min-width: 190px; font-weight: bold; }
+        .note { padding: .8rem 1rem; border-left: 4px solid var(--brown); border-radius: 0 8px 8px 0; background: #f3eddf; }
+        .steps { counter-reset: step; list-style: none; padding: 0; }
+        .steps li { position: relative; min-height: 2.2rem; padding-left: 2.6rem; }
+        .steps li::before {
+            position: absolute; top: -.05rem; left: 0;
+            display: grid; width: 2rem; height: 2rem; place-items: center;
+            border-radius: 50%; background: var(--forest); color: white; font-weight: bold;
+            counter-increment: step; content: counter(step);
+        }
+        footer { padding: 1.5rem .3rem 0; color: var(--muted); font-size: .9rem; text-align: center; }
+        @media (max-width: 560px) {
+            body { padding: 1.2rem .75rem 2rem; }
+            td:first-child { min-width: 145px; }
+            th, td { padding: .6rem .5rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body>
+<main>
+    <nav class="topbar" aria-label="Navegación principal">
+        <a href="../../index.html">← Volver al portal</a>
+        <a href="index.html">Abrir juego</a>
+    </nav>
+
+    <header class="hero">
+        <p class="eyebrow">Manual de juego · Plataformas 2D · Un jugador</p>
+        <h1>finalfoto</h1>
+        <p>Desenvaina tu espada, reúne orbes y enfrenta la invasión vegetal. Sigue los objetivos para llegar al jefe y recuperar la gema que devolverá la paz.</p>
+        <div class="hero-actions">
+            <a class="button" href="index.html">Jugar finalfoto</a>
+            <a class="button secondary" href="#controles">Consultar controles</a>
+        </div>
+    </header>
+
+    <div class="manual">
+        <section id="presentacion">
+            <h2>Presentación</h2>
+            <p><strong>finalfoto</strong> es un videojuego de plataformas 2D para navegador, creado en Unity y pensado para una sola persona. Explora el nivel, recoge objetos y combate con tu espada para completar la aventura.</p>
+        </section>
+
+        <section id="historia">
+            <h2>Historia</h2>
+            <p>Una invasión de enemigos vegetales amenaza con gobernar el mundo. El protagonista debe combatir con su espada, superar a los guardias del jefe y recuperar una gema para detener la invasión y devolver la paz.</p>
+        </section>
+
+        <section id="como-empezar">
+            <h2>Cómo empezar</h2>
+            <ol>
+                <li>Abre el juego desde el botón <strong>Jugar finalfoto</strong>.</li>
+                <li>En el menú inicial, elige <strong>Controles</strong> u <strong>Objetivos</strong> si quieres consultarlos antes.</li>
+                <li>Pulsa <strong>Jugar</strong> para comenzar. Hasta entonces, la partida permanece detenida.</li>
+                <li>Muévete por el nivel, recoge los orbes y completa los objetivos en orden.</li>
+            </ol>
+        </section>
+
+        <section id="controles">
+            <h2>Controles</h2>
+            <div class="controls-wrap">
+                <table>
+                    <thead><tr><th>Tecla o acción</th><th>Qué hace</th></tr></thead>
+                    <tbody>
+                        <tr><td>A / D o ← / →</td><td>Moverse a izquierda o derecha.</td></tr>
+                        <tr><td>Espacio, W o ↑</td><td>Saltar.</td></tr>
+                        <tr><td>J</td><td>Atacar con la espada hacia donde mira el personaje.</td></tr>
+                        <tr><td>Esc</td><td>Pausar o continuar después de iniciar la partida.</td></tr>
+                        <tr><td>R</td><td>Reiniciar desde el menú de pausa o de fin de partida.</td></tr>
+                        <tr><td>Ratón</td><td>Seleccionar botones de los menús.</td></tr>
+                        <tr><td>Tocar un objeto</td><td>Recogerlo; no hace falta pulsar otra tecla.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="menus">
+            <h2>Menús</h2>
+            <ul>
+                <li><strong>Menú inicial:</strong> ofrece Jugar, Controles y Objetivos. El juego permanece detenido hasta seleccionar Jugar.</li>
+                <li><strong>Menú de pausa:</strong> durante la partida, permite Continuar, Reiniciar, consultar Controles y consultar Objetivos.</li>
+                <li><strong>Fin de partida:</strong> tanto al ganar como al perder, puedes reiniciar.</li>
+            </ul>
+        </section>
+
+        <section id="objetivos">
+            <h2>Objetivos</h2>
+            <p>Completa estos pasos en orden. Desbloquear la arena final no significa que ya hayas ganado:</p>
+            <ol class="steps">
+                <li>Recoge al menos <strong>20 orbes</strong>.</li>
+                <li>Derrota a <strong>5 zanahorias normales</strong> y <strong>5 pepinos normales</strong>.</li>
+                <li>Al completar esos requisitos, se desbloquea la arena final. La aventura continúa: todavía no es una victoria.</li>
+                <li>Derrota a los <strong>dos guardias rojos</strong>. Cada uno tiene 3 puntos de vida.</li>
+                <li>Recoge la <strong>llave</strong> que aparece después de derrotar a ambos guardias.</li>
+                <li>La llave invoca al jefe final, que tiene 10 puntos de vida.</li>
+                <li>Derrota al jefe y recoge la gema que deja.</li>
+                <li>Al recoger la gema, se activa la victoria y el mundo queda a salvo.</li>
+            </ol>
+        </section>
+
+        <section id="enemigos">
+            <h2>Tipos de enemigos</h2>
+            <ul>
+                <li><strong>Zanahorias y pepinos normales:</strong> cada uno cae con un golpe. Derrotar cinco de cada tipo cuenta para desbloquear la arena final.</li>
+                <li><strong>Guardias rojos:</strong> son dos y cada uno tiene 3 puntos de vida. No cuentan como enemigos normales para los objetivos.</li>
+                <li><strong>Jefe final:</strong> aparece cuando recoges la llave y tiene 10 puntos de vida.</li>
+            </ul>
+            <p class="note">Cada ataque de espada puede quitar como máximo un punto de vida a cada enemigo alcanzado. Los guardias y el jefe no se suman al recuento de zanahorias y pepinos normales.</p>
+        </section>
+
+        <section id="llave-gema">
+            <h2>Llave y gema</h2>
+            <ol>
+                <li>Tras derrotar a los dos guardias rojos aparece la llave. Tócala para recogerla.</li>
+                <li>Al recoger la llave, invocas al jefe final.</li>
+                <li>Cuando derrotes al jefe, recoge la gema que deja para activar la victoria.</li>
+            </ol>
+        </section>
+
+        <section id="victoria-derrota">
+            <h2>Victoria y derrota</h2>
+            <h3>Victoria</h3>
+            <p>Derrotar al jefe no basta por sí solo: recoge la gema que deja para ganar y salvar el mundo.</p>
+            <h3>Derrota</h3>
+            <p>Tocar a un enemigo que siga vivo o caer fuera del nivel provoca la derrota. Desde el menú de fin de partida puedes reiniciar.</p>
+            <p>Reiniciar borra el progreso y vuelve al menú inicial.</p>
+        </section>
+
+        <section id="consejos">
+            <h2>Consejos</h2>
+            <ul>
+                <li>Consulta los objetivos desde el menú si quieres comprobar la secuencia de la aventura.</li>
+                <li>Acércate a los objetos para recogerlos: basta con tocarlos.</li>
+                <li>Orienta al personaje hacia el enemigo antes de atacar con la espada.</li>
+                <li>Cuenta por separado las zanahorias y los pepinos normales; los guardias y el jefe no cuentan para esos objetivos.</li>
+                <li>Recuerda que abrir la arena final es un paso intermedio: aún debes vencer a los guardias, al jefe y recoger la gema.</li>
+            </ul>
+        </section>
+
+        <section id="glosario">
+            <h2>Glosario</h2>
+            <ul>
+                <li><strong>Orbe:</strong> objeto que debes recoger; necesitas al menos 20.</li>
+                <li><strong>Arena final:</strong> zona que se desbloquea al completar la cantidad requerida de orbes y derrotar a los enemigos normales indicados.</li>
+                <li><strong>Puntos de vida:</strong> cantidad de daño que puede recibir un guardia o el jefe antes de ser derrotado.</li>
+                <li><strong>Llave:</strong> objeto que aparece tras vencer a los dos guardias y que invoca al jefe final.</li>
+                <li><strong>Gema:</strong> objeto que deja el jefe; recogerla activa la victoria.</li>
+            </ul>
+        </section>
+    </div>
+    <footer>Manual de finalfoto · ¡Buena suerte en la aventura!</footer>
+</main>
+</body>
+</html>
